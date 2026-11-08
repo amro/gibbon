@@ -89,7 +89,7 @@ describe Gibbon::APIRequest do
         expect(e.title).to eq "Invalid Resource"
         expect(e.detail).to eq "The resource submitted could not be validated."
         expect(e.raw_body).to eq error_body
-        expect(e.body).to eq MultiJson.load(error_body)
+        expect(e.body).to eq MultiJSON.parse(error_body)
       end
     end
 

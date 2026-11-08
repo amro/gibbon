@@ -23,7 +23,7 @@ module Gibbon
 
       begin
         response = self.rest_client.post do |request|
-          configure_request(request: request, params: params, headers: headers, body: MultiJson.dump(body))
+          configure_request(request: request, params: params, headers: headers, body: MultiJSON.generate(body))
         end
         parse_response(response)
       rescue => e
@@ -39,7 +39,7 @@ module Gibbon
 
       begin
         response = self.rest_client.patch do |request|
-          configure_request(request: request, params: params, headers: headers, body: MultiJson.dump(body))
+          configure_request(request: request, params: params, headers: headers, body: MultiJSON.generate(body))
         end
         parse_response(response)
       rescue => e
@@ -55,7 +55,7 @@ module Gibbon
 
       begin
         response = self.rest_client.put do |request|
-          configure_request(request: request, params: params, headers: headers, body: MultiJson.dump(body))
+          configure_request(request: request, params: params, headers: headers, body: MultiJSON.generate(body))
         end
         parse_response(response)
       rescue => e
@@ -142,7 +142,7 @@ module Gibbon
           error_params[:status_code] = error.response[:status]
           error_params[:raw_body] = error.response[:body]
 
-          parsed_response = MultiJson.load(error.response[:body], symbolize_keys: symbolize_keys)
+          parsed_response = MultiJSON.parse(error.response[:body], symbolize_names: symbolize_keys)
 
           if parsed_response
             error_params[:body] = parsed_response
@@ -155,7 +155,7 @@ module Gibbon
           end
 
         end
-      rescue MultiJson::ParseError
+      rescue MultiJSON::ParseError
       end
 
       error_to_raise = MailChimpError.new(error.message, error_params)
@@ -198,9 +198,9 @@ module Gibbon
       if response.body && !response.body.empty?
         begin
           headers = response.headers
-          body = MultiJson.load(response.body, symbolize_keys: symbolize_keys)
+          body = MultiJSON.parse(response.body, symbolize_names: symbolize_keys)
           parsed_response = Response.new(headers: headers, body: body)
-        rescue MultiJson::ParseError
+        rescue MultiJSON::ParseError
           error_params = { title: "UNPARSEABLE_RESPONSE", status_code: 500 }
           error = MailChimpError.new("Unparseable response: #{response.body}", error_params)
           raise error

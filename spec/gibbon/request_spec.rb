@@ -57,7 +57,7 @@ describe Gibbon::Request do
 
     it "maps create to POST" do
       stub = stub_request(:post, "#{api_root}/lists")
-        .with(body: MultiJson.dump(body), basic_auth: basic_auth_credentials, headers: { 'Content-Type' => 'application/json' })
+        .with(body: MultiJSON.generate(body), basic_auth: basic_auth_credentials, headers: { 'Content-Type' => 'application/json' })
         .to_return(status: 200)
       @gibbon.lists.create(body: body)
       expect(stub).to have_been_requested
@@ -65,7 +65,7 @@ describe Gibbon::Request do
 
     it "maps update to PATCH" do
       stub = stub_request(:patch, "#{api_root}/lists/list123")
-        .with(body: MultiJson.dump(body), basic_auth: basic_auth_credentials, headers: { 'Content-Type' => 'application/json' })
+        .with(body: MultiJSON.generate(body), basic_auth: basic_auth_credentials, headers: { 'Content-Type' => 'application/json' })
         .to_return(status: 200)
       @gibbon.lists("list123").update(body: body)
       expect(stub).to have_been_requested
@@ -73,7 +73,7 @@ describe Gibbon::Request do
 
     it "maps upsert to PUT" do
       stub = stub_request(:put, "#{api_root}/lists/list123")
-        .with(body: MultiJson.dump(body), basic_auth: basic_auth_credentials, headers: { 'Content-Type' => 'application/json' })
+        .with(body: MultiJSON.generate(body), basic_auth: basic_auth_credentials, headers: { 'Content-Type' => 'application/json' })
         .to_return(status: 200)
       @gibbon.lists("list123").upsert(body: body)
       expect(stub).to have_been_requested

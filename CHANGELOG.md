@@ -1,3 +1,7 @@
+## [4.1.1] - 2026-11-08
+- Use the current MultiJSON API for JSON serialization, parsing, and parse errors to eliminate deprecation warnings and prepare for MultiJSON 2.0 (#330).
+- Preserve Gibbon's public `symbolize_keys` option while passing `symbolize_names` to MultiJSON internally.
+
 ## [4.1.0] - 2026-11-02
 - Require Ruby 3.2+ (drops support for EOL Ruby 3.1)
 - Require `multi_json` 1.21.2+, whose JSON adapter supports `json` 3.x, and remove the `json < 3.0` constraint added in 4.0.1
